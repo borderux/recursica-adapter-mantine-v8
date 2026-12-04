@@ -226,7 +226,9 @@ const _PaginationDots = forwardRef<HTMLDivElement, PaginationDotsProps>(
         data-recursica-content="icon-only"
         {...rest}
       >
-        {icon ?? "…"}
+        {icon ?? (
+          <PaginationIcon type="dots" className={styles.dotsIcon} aria-hidden />
+        )}
       </div>
     );
   },

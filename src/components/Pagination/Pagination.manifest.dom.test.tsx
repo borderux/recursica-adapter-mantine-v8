@@ -38,6 +38,14 @@ class Catch extends React.Component<
 }
 
 function mount(m: Record<string, unknown> | undefined) {
+  return mountWith(m, 5, 2);
+}
+
+function mountWith(
+  m: Record<string, unknown> | undefined,
+  total: number,
+  defaultValue: number,
+) {
   const container = document.createElement("div");
   document.body.appendChild(container);
   const root = createRoot(container);
@@ -46,7 +54,7 @@ function mount(m: Record<string, unknown> | undefined) {
       <MantineProvider>
         <Catch>
           <RecursicaManifestContext.Provider value={m}>
-            <Pagination total={5} defaultValue={2} />
+            <Pagination total={total} defaultValue={defaultValue} />
           </RecursicaManifestContext.Provider>
         </Catch>
       </MantineProvider>,
@@ -92,6 +100,20 @@ describe("Pagination manifest variants", () => {
       (b) => b.textContent === "3",
     );
     expect(three?.getAttribute("aria-label")).toBe("Page 3");
+    done();
+  });
+
+  it("renders the default dots as a centred icon, not a text ellipsis", () => {
+    const { container, error, done } = mountWith(full, 20, 10);
+    expect(error).toBeUndefined();
+    const dots = container.querySelectorAll(
+      '[data-recursica-content="icon-only"]:not(button)',
+    );
+    expect(dots.length).toBeGreaterThan(0);
+    dots.forEach((d) => {
+      expect(d.querySelector("svg")).not.toBeNull();
+      expect(d.textContent).toBe("");
+    });
     done();
   });
 

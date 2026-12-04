@@ -26,6 +26,13 @@
   height: 100%;
 }
 
+/* Default dots icon: Button icon size, resolved by the Button attributes on .dots. A text
+ * ellipsis sat on the baseline, below the middle of the page buttons. */
+.dotsIcon {
+  width: var(--recursica_ui-kit_components_button_properties_icon);
+  height: var(--recursica_ui-kit_components_button_properties_icon);
+}
+
 /* Inside the Button root, which resolves the size-dependent icon name. */
 .rightIcon {
   display: flex;

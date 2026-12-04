@@ -41,7 +41,9 @@ stable `button_properties_icon` name, which the enclosing Button root resolves).
   (`getItemProps`/`getControlProps` stay pass-throughs).
 - The dots are not buttons, but match the page buttons' height. They carry
   `data-recursica="button"` with the `inactive-pages` style and size and `content="icon-only"` (a compact glyph
-  like the icon-only navigation buttons, 32px wide as in the goldens), and read only `button_properties_height` and `button_properties_min-width`.
+  like the icon-only navigation buttons, 32px wide as in the goldens), and read only `button_properties_height`, `button_properties_min-width`
+  and `button_properties_icon`. The default glyph is `PaginationIcon type="dots"` (an SVG centred in its box, sized by
+  `button_properties_icon`), not a text ellipsis, which sat on the text baseline below the middle of the page buttons.
   Colours, padding and the other Button names that attribute set also defines are unused. Not disabled-aware
   (nothing to disable). The pagination contract has no sizing names of its own (only `item-gap`, `dots-color`).
 
