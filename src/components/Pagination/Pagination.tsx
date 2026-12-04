@@ -183,6 +183,8 @@ export type PaginationControlProps = RecursicaOverStyled<
   ButtonElementProps & {
     /** Whether this is the active page: uses the manifest's `active-pages` Button variant. */
     active?: boolean;
+    /** The page number. Shown in the Button's icon slot, so the page button is icon-only, as in Forge. */
+    icon?: React.ReactNode;
   }
 >;
 
@@ -231,6 +233,21 @@ const _PaginationDots = forwardRef<HTMLDivElement, PaginationDotsProps>(
 );
 _PaginationDots.displayName = "Pagination.Dots";
 
+/** A page button. The number (or `getItemProps` children) goes in the icon slot, not the label. */
+function PaginationItem({ page }: { page: number }) {
+  const ctx = usePaginationContext();
+  const { children, ...itemProps } = ctx.getItemProps?.(page) ?? {};
+  return (
+    <_PaginationControl
+      active={page === ctx.active}
+      aria-label={`Page ${page}`}
+      onClick={() => ctx.setPage(page)}
+      {...itemProps}
+      icon={(children as React.ReactNode) ?? page}
+    />
+  );
+}
+
 function PaginationItems() {
   const ctx = usePaginationContext();
   return (
@@ -239,15 +256,7 @@ function PaginationItems() {
         page === "dots" ? (
           <_PaginationDots key={index} icon={ctx.dotsIcon} />
         ) : (
-          <_PaginationControl
-            key={index}
-            active={page === ctx.active}
-            aria-label={`Page ${page}`}
-            onClick={() => ctx.setPage(page)}
-            {...ctx.getItemProps?.(page)}
-          >
-            {(ctx.getItemProps?.(page)?.children as React.ReactNode) ?? page}
-          </_PaginationControl>
+          <PaginationItem key={index} page={page} />
         ),
       )}
     </>

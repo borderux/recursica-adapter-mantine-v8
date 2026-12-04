@@ -12,8 +12,11 @@ button styling of its own: radius, padding, colors, hover and disabled all come 
   prop. It throws if there is no manifest or if a role has no `selected-variants`. The values are
   passed to `Button` as is, with no validation and no fallbacks.
 - `content` (`label`, `icon-label`, `icon-only`) is not read: `Button` derives it from its own
-  children and icon, so page numbers are `label` and the navigation buttons are `icon-only`
-  (`icon-label` with `withLabels`).
+  children and icon. Page numbers are passed as the `icon`, not as children, so page buttons are
+  `icon-only` (the icon-only min-width and radius, a circle in Forge) rather than `label` (the label
+  min-width, a wide pill). This matches Forge's preview, which renders the number as the Button's icon.
+  `getItemProps(page).children` replaces the number in the same icon slot. The navigation buttons are
+  `icon-only` too (`icon-label` with `withLabels`).
 
 ## Why not Mantine's `Pagination.Control`
 

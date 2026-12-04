@@ -73,6 +73,9 @@ describe("Pagination manifest variants", () => {
       (b) => b.textContent === "3",
     );
     expect(inactive?.getAttribute("data-variant")).toBe("outline");
+    // Page numbers sit in the icon slot, so page buttons are icon-only like in Forge.
+    expect(active?.getAttribute("data-content")).toBe("icon-only");
+    expect(inactive?.getAttribute("data-content")).toBe("icon-only");
     const next = container.querySelector('[aria-label="Next page"]');
     expect(next?.getAttribute("data-variant")).toBe("text");
     expect(next?.getAttribute("data-content")).toBe("icon-only");
