@@ -12,9 +12,13 @@ import {
 import { type RecursicaHeadingProps } from "@recursica/adapter-common";
 import styles from "./Heading.module.css";
 
+/** Styling props callers may set without `overStyled`: alignment and width bounds. Weight comes
+ * from the typography token; use `<strong>` or `<em>` for emphasis. */
+type AllowedStylingProps = "ta" | "w" | "miw" | "maw";
+
 export type HeadingProps = RecursicaOverStyled<
   Omit<MantineTitleProps, "size" | "color"> & RecursicaHeadingProps,
-  "color"
+  "color" | AllowedStylingProps
 >;
 
 /**
@@ -27,6 +31,10 @@ export const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(
       order = 1,
       emphasis = "high",
       color = "default",
+      ta,
+      w,
+      miw,
+      maw,
       ...rest
     },
     ref,
@@ -56,6 +64,10 @@ export const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(
         ref={ref}
         {...(sanitizedProps as unknown as MantineTitleProps)}
         order={order}
+        ta={ta}
+        w={w}
+        miw={miw}
+        maw={maw}
         data-color={color}
         data-emphasis={emphasis}
         className={mergedClassName}

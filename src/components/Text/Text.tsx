@@ -13,9 +13,13 @@ import { type RecursicaTextProps } from "@recursica/adapter-common";
 import { isTypographyStyleDefined } from "../../utils/typographyClass";
 import styles from "./Text.module.css";
 
+/** Styling props callers may set without `overStyled`: alignment and width bounds. Weight comes
+ * from the typography token; use `<strong>` or `<em>` for emphasis. */
+type AllowedStylingProps = "ta" | "w" | "miw" | "maw";
+
 export type TextProps = RecursicaOverStyled<
   Omit<MantineTextProps, "variant" | "color"> & RecursicaTextProps,
-  "color"
+  "color" | AllowedStylingProps
 >;
 
 const HEADING_ELEMENTS = ["h1", "h2", "h3", "h4", "h5", "h6"];
@@ -26,6 +30,10 @@ const _Text = forwardRef<HTMLDivElement, TextProps>(function Text(
     variant = "body",
     emphasis = "high",
     color = "default",
+    ta,
+    w,
+    miw,
+    maw,
     ...rest
   },
   ref,
@@ -60,6 +68,10 @@ const _Text = forwardRef<HTMLDivElement, TextProps>(function Text(
     <MantineText
       ref={ref}
       {...(sanitizedProps as unknown as MantineTextProps)}
+      ta={ta}
+      w={w}
+      miw={miw}
+      maw={maw}
       data-color={color}
       data-emphasis={emphasis}
       data-typography-missing={typographyMissing || undefined}
