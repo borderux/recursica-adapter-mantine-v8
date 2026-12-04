@@ -12,8 +12,11 @@ button styling of its own: radius, padding, colors, hover and disabled all come 
   prop. It throws if there is no manifest or if a role has no `selected-variants`. The values are
   passed to `Button` as is, with no validation and no fallbacks.
 - `content` (`label`, `icon-label`, `icon-only`) is not read: `Button` derives it from its own
-  children and icon, so page numbers are `label` and the navigation buttons are `icon-only`
-  (`icon-label` with `withLabels`).
+  children and icon. Page numbers are passed as the `icon`, not as children, so page buttons are
+  `icon-only` (the icon-only min-width and radius, a circle in Forge) rather than `label` (the label
+  min-width, a wide pill). This matches Forge's preview, which renders the number as the Button's icon.
+  `getItemProps(page).children` replaces the number in the same icon slot. The navigation buttons are
+  `icon-only` too (`icon-label` with `withLabels`).
 
 ## Why not Mantine's `Pagination.Control`
 
@@ -38,7 +41,9 @@ stable `button_properties_icon` name, which the enclosing Button root resolves).
   (`getItemProps`/`getControlProps` stay pass-throughs).
 - The dots are not buttons, but match the page buttons' height. They carry
   `data-recursica="button"` with the `inactive-pages` style and size and `content="icon-only"` (a compact glyph
-  like the icon-only navigation buttons, 32px wide as in the goldens), and read only `button_properties_height` and `button_properties_min-width`.
+  like the icon-only navigation buttons, 32px wide as in the goldens), and read only `button_properties_height`, `button_properties_min-width`
+  and `button_properties_icon`. The default glyph is `PaginationIcon type="dots"` (an SVG centred in its box, sized by
+  `button_properties_icon`), not a text ellipsis, which sat on the text baseline below the middle of the page buttons.
   Colours, padding and the other Button names that attribute set also defines are unused. Not disabled-aware
   (nothing to disable). The pagination contract has no sizing names of its own (only `item-gap`, `dots-color`).
 
