@@ -20,3 +20,13 @@ headings use `Heading`.
 etc.). Its variants can extend what the Recursica JSON and CSS define, so a variant need not
 exist in the Recursica tokens. Heading levels are the one thing `Text` can't be: they have a
 fixed definition and styling from Recursica and Forge, owned by `Heading`.
+
+## `fw`, `ta`, `w`, `miw` and `maw` allowed without `overStyled` (Zaira Velasquez, 2026-12-03)
+
+**Decision:** `fw`, `ta`, `w`, `miw` and `maw` are no longer blocked: callers set weight, alignment
+and width bounds without `overStyled` (for example `miw={0}` so `truncate` works in a flex row).
+Padding, height and every other styling key stay blocked.
+
+**Implementation:** These props are un-blocked in the type through `RecursicaOverStyled`'s
+`Allow` parameter and destructured before `filterStylingProps`, which would otherwise strip them,
+then passed to Mantine.
