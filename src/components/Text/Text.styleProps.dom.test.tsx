@@ -18,15 +18,13 @@ function render(props: Record<string, unknown>): HTMLElement {
 }
 
 describe("Text style props", () => {
-  it("applies fw, ta, w, miw and maw without overStyled", () => {
+  it("applies ta, w, miw and maw without overStyled", () => {
     const el = render({
-      fw: 700,
       ta: "center",
       w: "50%",
       miw: "10%",
       maw: "90%",
     });
-    expect(getComputedStyle(el).fontWeight).toBe("700");
     expect(getComputedStyle(el).textAlign).toBe("center");
     expect(el.style.width).toBe("50%");
     expect(el.style.minWidth).toBe("10%");
@@ -38,10 +36,12 @@ describe("Text style props", () => {
       style: { textAlign: "right" },
       className: "x",
       px: "5%",
+      fw: 700,
     });
     expect(el.style.textAlign).toBe("");
     expect(el.classList.contains("x")).toBe(false);
     expect(el.style.paddingLeft).toBe("");
+    expect(el.style.fontWeight).toBe("");
   });
 
   it("wraps normally instead of balancing lines", () => {

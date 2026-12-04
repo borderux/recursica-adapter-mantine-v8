@@ -26,11 +26,15 @@ needed — browsers that don't support the value just ignore the declaration.
 **Implementation:** Heading's styles are fixed by the Recursica JSON/CSS. Do not add variants to
 Heading. Any other kind of text belongs in `Text`.
 
-## `fw`, `ta`, `w`, `miw` and `maw` allowed without `overStyled` (Zaira Velasquez, 2026-12-03)
+## `ta`, `w`, `miw` and `maw` allowed without `overStyled` (Zaira Velasquez, 2026-12-04)
 
-**Decision:** `fw`, `ta`, `w`, `miw` and `maw` are no longer blocked: callers set weight, alignment
-and width bounds without `overStyled` (for example `miw={0}` so `truncate` works in a flex row).
-Padding, height and every other styling key stay blocked.
+**Decision:** `ta`, `w`, `miw` and `maw` are no longer blocked: callers set alignment and width
+bounds without `overStyled` (for example `miw={0}` so `truncate` works in a flex row). Padding,
+height, weight (`fw`) and every other styling key stay blocked.
+
+`fw` stays blocked because a type style's weight comes from its typography token
+(`recursica-skill-typography-semantics`). Emphasis uses `<strong>` or `<em>`, and a weight the
+theme lacks is reported as a missing type style to Forge, not set on the component.
 
 **Implementation:** These props are un-blocked in the type through `RecursicaOverStyled`'s
 `Allow` parameter and destructured before `filterStylingProps`, which would otherwise strip them,
