@@ -43,4 +43,8 @@ describe("Heading style props", () => {
     expect(el.classList.contains("x")).toBe(false);
     expect(el.style.paddingLeft).toBe("");
   });
+
+  it("balances wrapped lines", () => {
+    expect(getComputedStyle(render({})).textWrap).toBe("balance");
+  });
 });

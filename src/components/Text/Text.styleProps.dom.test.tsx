@@ -43,4 +43,8 @@ describe("Text style props", () => {
     expect(el.classList.contains("x")).toBe(false);
     expect(el.style.paddingLeft).toBe("");
   });
+
+  it("wraps normally instead of balancing lines", () => {
+    expect(getComputedStyle(render({})).textWrap).not.toBe("balance");
+  });
 });

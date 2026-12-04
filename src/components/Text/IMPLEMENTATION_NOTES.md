@@ -1,6 +1,6 @@
 # Text – Implementation Notes
 
-## `.root` `text-wrap: balance` (Matt Massey, 2026-08-28)
+## `.root` `text-wrap: balance` (Matt Massey, 2026-08-28) — superseded 2026-12-03, see below
 
 **Decision:** Added `text-wrap: balance` via a new `Text.module.css` `.root` class, merged onto the
 typography class alongside the caller's own `className`.
@@ -30,3 +30,12 @@ Padding, height and every other styling key stay blocked.
 **Implementation:** These props are un-blocked in the type through `RecursicaOverStyled`'s
 `Allow` parameter and destructured before `filterStylingProps`, which would otherwise strip them,
 then passed to Mantine.
+
+## No `text-wrap: balance` on Text (Zaira Velasquez, 2026-12-03)
+
+**Decision:** Removed `.root` `text-wrap: balance` from Text; Heading keeps it. Text wraps like
+the browser default.
+
+**Implementation:** Balancing splits wrapped lines evenly within the element's width, so body text
+in a wide container (e.g. a flex item next to a button) breaks early and leaves empty space on
+every line. Headings are short, the case balancing was meant for, so the rule stays on Heading.
