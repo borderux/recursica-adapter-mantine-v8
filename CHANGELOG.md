@@ -1,5 +1,11 @@
 # @recursica/adapter-mantine-v8
 
+## 1.8.1
+
+### Patch Changes
+
+- 98bb4a2: Switch leaves motion to Mantine: the thumb slides again instead of jumping, since the track and thumb no longer replace Mantine's transitions, and the thumb icons swap on check without the adapter's own fade-and-scale animation. The unchecked (X) icon now follows `thumb-icon-size` like the check icon, instead of Mantine's 70% default.
+
 ## 1.8.0
 
 ### Minor Changes
