@@ -75,16 +75,9 @@ export const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(
     ) as Partial<typeof rest>;
     const restRecord = sanitizedProps as Record<string, unknown>;
 
-    // Mantine's own `Checkbox.Group` always establishes a context whose `value` defaults to
-    // `[]` (see @mantine/core's `useUncontrolled({ finalValue: [] })`), and its `Checkbox` spreads
-    // that context-derived `checked` *after* the individually-passed `checked` prop — so any
-    // `Checkbox` nested in a real `Checkbox.Group`, even one given neither `value` nor
-    // `defaultValue`, has its own `checked` prop silently forced to `false`. Callers who only want
-    // this component for its layout (item-gap spacing), not array-tracked selection — e.g.
-    // `TransferList`'s ungrouped rows, which pass each `Checkbox` its own controlled `checked` —
-    // must skip Mantine's real group primitive entirely rather than hand it an empty value.
-    const isArrayControlled = value !== undefined || defaultValue !== undefined;
-
+    // Always Mantine's own `Checkbox.Group`, as SwitchGroup and RadioGroup do: the group owns the
+    // selected values (`value`/`defaultValue`, `[]` when neither is given) and each Checkbox child
+    // identifies itself with `value`. A child's own `checked` is ignored inside a group.
     return (
       <WithReadOnlyWrapper
         className={className}
@@ -114,35 +107,22 @@ export const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(
         readOnlyValue={value !== undefined ? value : defaultValue}
         readOnlyNativeProps={props}
         activeComponent={
-          isArrayControlled ? (
-            <MantineCheckbox.Group
-              ref={ref}
-              /* Natively bind local disabled lock dynamically */
-              {...(sanitizedProps as unknown as MantineCheckboxGroupProps)}
-              disabled={readOnly || (restRecord as any).disabled}
-              value={value as any}
-              defaultValue={defaultValue as any}
-            >
-              <div
-                className={styles.groupRoot}
-                data-recursica="checkbox-group"
-                data-recursica-layouts={formLayout}
-              >
-                {children}
-              </div>
-            </MantineCheckbox.Group>
-          ) : (
+          <MantineCheckbox.Group
+            ref={ref}
+            /* Natively bind local disabled lock dynamically */
+            {...(sanitizedProps as unknown as MantineCheckboxGroupProps)}
+            disabled={readOnly || (restRecord as any).disabled}
+            value={value as any}
+            defaultValue={defaultValue as any}
+          >
             <div
-              ref={ref}
-              {...(sanitizedProps as Record<string, unknown>)}
-              role="group"
               className={styles.groupRoot}
               data-recursica="checkbox-group"
               data-recursica-layouts={formLayout}
             >
               {children}
             </div>
-          )
+          </MantineCheckbox.Group>
         }
       />
     );
