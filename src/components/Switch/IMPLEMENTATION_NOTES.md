@@ -19,6 +19,14 @@ Mantine injects dynamic width/height attributes into its switch through inline C
 
 We also hardcode `border: none` since the UI kit designs rely purely on box-shadow elevations and background color tracking. Mantine’s default border logic is entirely disabled.
 
+Motion is left to Mantine. `.track` and `.thumb` don't set `transition`: Mantine animates the
+track's colors and the thumb's `inset-inline-start`, and any `transition` here would replace
+Mantine's value (in 1.7.0 the thumb jumped instead of sliding because `.thumb` set
+`transition: background-color`). The thumb icons are Mantine's `CheckIcon` and `CloseIcon`, swapped
+on `:checked` with `display` and no animation of our own. `CloseIcon` sizes itself inline with
+`var(--cb-icon-size, 70%)`, which beats a class, so `.thumbIconWrapper` sets `--cb-icon-size` to
+`thumb-icon-size` and both icons follow the token.
+
 ## 3. ReadOnly Behavior
 
 Similar to `Checkbox`, the `Switch` component handles `readOnly` presentation by dropping the entire underlying node tree and falling back structurally onto `<FormControlWrapper>` when `readOnly: true`. This strictly preserves exact baseline alignment across all primitives without trying to hack disabled CSS to look like read-only text.

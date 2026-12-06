@@ -85,7 +85,7 @@
   display: flex;
   align-items: center;
   box-sizing: border-box;
-  transition: background-color 150ms ease;
+  /* No transition here: Mantine's own track transition (background-color, border-color) applies. */
   cursor: inherit;
 }
 
@@ -124,8 +124,8 @@
     --recursica_ui-kit_components_switch_properties_thumb-elevation
   );
   border: none; /* HARDCODE */
-
-  transition: background-color 150ms ease;
+  /* No transition here: Mantine animates the thumb's inset-inline-start, so it slides. Setting
+     `transition` would replace Mantine's value and make the thumb jump. */
 }
 
 .root input:checked + .track .thumb {
@@ -190,41 +190,33 @@
   justify-content: center;
   width: 100%;
   height: 100%;
-  position: relative;
+  /* Mantine's CloseIcon sizes itself inline with var(--cb-icon-size, 70%), which outranks the
+     class below; set the variable so the X follows the token too. */
+  --cb-icon-size: var(
+    --recursica_ui-kit_components_switch_properties_thumb-icon-size
+  );
 }
 
+/* Mantine's own icons, swapped on :checked with no animation of our own: motion is Mantine's. */
 .checkIcon,
 .closeIcon {
   width: var(--recursica_ui-kit_components_switch_properties_thumb-icon-size);
   height: var(--recursica_ui-kit_components_switch_properties_thumb-icon-size);
-  position: absolute;
-  transition:
-    opacity 150ms ease,
-    transform 150ms ease;
+  color: var(--recursica_ui-kit_components_switch_properties_colors_icon-color);
 }
 
-/* Unchecked state */
+/* Unchecked: the X */
 .checkIcon {
-  opacity: 0;
-  transform: scale(0.5);
-  color: var(--recursica_ui-kit_components_switch_properties_colors_icon-color);
+  display: none;
 }
 
-.closeIcon {
-  opacity: 1;
-  transform: scale(1);
-  color: var(--recursica_ui-kit_components_switch_properties_colors_icon-color);
-}
-
-/* Checked state */
+/* Checked: the check */
 .root input:checked + .track .thumb .checkIcon {
-  opacity: 1;
-  transform: scale(1);
+  display: block;
 }
 
 .root input:checked + .track .thumb .closeIcon {
-  opacity: 0;
-  transform: scale(0.5);
+  display: none;
 }
 
 /* --- GROUP STYLES --- */
