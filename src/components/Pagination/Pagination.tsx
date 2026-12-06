@@ -245,7 +245,11 @@ function PaginationItem({ page }: { page: number }) {
       aria-label={`Page ${page}`}
       onClick={() => ctx.setPage(page)}
       {...itemProps}
-      icon={(children as React.ReactNode) ?? page}
+      icon={
+        <span className={styles.pageNumber}>
+          {(children as React.ReactNode) ?? page}
+        </span>
+      }
     />
   );
 }

@@ -117,6 +117,36 @@ describe("Pagination manifest variants", () => {
     done();
   });
 
+  it("widens the icon slot to fit multi-digit page numbers", () => {
+    const { container, error, done } = mountWith(full, 1000, 1000);
+    expect(error).toBeUndefined();
+    // The theme CSS isn't loaded here; give the Button's icon slot its icon-sized square.
+    container.style.setProperty(
+      "--recursica_ui-kit_components_button_properties_icon",
+      "16px",
+    );
+    const slotFor = (text: string) => {
+      const button = [...container.querySelectorAll("button")].find(
+        (b) => b.textContent === text,
+      );
+      const number = button?.querySelector("span > span");
+      return { number, slot: number?.parentElement };
+    };
+
+    const four = slotFor("1000");
+    expect(four.number).toBeTruthy();
+    // The slot grows past the 16px icon size and contains the whole number.
+    expect(four.slot!.getBoundingClientRect().width).toBeGreaterThan(16);
+    expect(four.slot!.clientWidth).toBeGreaterThanOrEqual(
+      four.number!.scrollWidth,
+    );
+
+    // A single digit keeps the icon-sized slot, so it's still a circle.
+    const one = slotFor("1");
+    expect(one.slot!.getBoundingClientRect().width).toBe(16);
+    done();
+  });
+
   it("throws without a manifest", () => {
     const { error, done } = mount(undefined);
     expect(error).toMatch(/Recursica manifest/);

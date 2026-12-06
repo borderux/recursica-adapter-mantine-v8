@@ -33,6 +33,21 @@
   height: var(--recursica_ui-kit_components_button_properties_icon);
 }
 
+/* Page numbers sit in the Button's icon slot, which is a fixed icon-sized square. Let that slot
+ * widen to fit multi-digit pages (it never gets narrower than the icon size), so the button grows
+ * past its icon-only min-width instead of the number spilling out or being clipped. */
+:global([data-recursica="button"]) span:has(> .pageNumber) {
+  width: auto;
+  min-width: var(--recursica_ui-kit_components_button_properties_icon);
+}
+:global([data-recursica="button"]) .pageNumber {
+  /* Undo Button's `.iconWrapper > * { width/height: 100% }`, meant for SVGs, so the number keeps
+     its own box and stays centred like the bare text node it replaced. */
+  width: auto;
+  height: auto;
+  white-space: nowrap; /* HARDCODE: a page number never wraps */
+}
+
 /* Inside the Button root, which resolves the size-dependent icon name. */
 .rightIcon {
   display: flex;

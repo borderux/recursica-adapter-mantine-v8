@@ -15,7 +15,10 @@ button styling of its own: radius, padding, colors, hover and disabled all come 
   children and icon. Page numbers are passed as the `icon`, not as children, so page buttons are
   `icon-only` (the icon-only min-width and radius, a circle in Forge) rather than `label` (the label
   min-width, a wide pill). This matches Forge's preview, which renders the number as the Button's icon.
-  `getItemProps(page).children` replaces the number in the same icon slot. The navigation buttons are
+  `getItemProps(page).children` replaces the number in the same icon slot. The icon slot is a fixed
+  icon-sized square, so `Pagination.module.css` lets it widen (never below the icon size) when it holds a
+  page number: multi-digit pages grow the button past its icon-only min-width instead of spilling out of
+  the slot or being clipped by the Button's `overflow: hidden`. Single digits keep the circle. The navigation buttons are
   `icon-only` too (`icon-label` with `withLabels`).
 
 ## Why not Mantine's `Pagination.Control`
