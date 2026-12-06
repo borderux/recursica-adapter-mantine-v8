@@ -41,7 +41,10 @@
   min-width: var(--recursica_ui-kit_components_button_properties_icon);
 }
 :global([data-recursica="button"]) .pageNumber {
+  /* Undo Button's `.iconWrapper > * { width/height: 100% }`, meant for SVGs, so the number keeps
+     its own box and stays centred like the bare text node it replaced. */
   width: auto;
+  height: auto;
   white-space: nowrap; /* HARDCODE: a page number never wraps */
 }
 
