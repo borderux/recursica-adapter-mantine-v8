@@ -32,6 +32,7 @@ export const FormControlWrapper = forwardRef<
 
     label,
     description,
+    helperText, // Fallback alias for assistiveText; extracted so it never reaches the DOM.
     assistiveText,
     assistiveWithIcon = true,
     controlMaxWidth,
@@ -54,7 +55,7 @@ export const FormControlWrapper = forwardRef<
   const labelId = `${id}-label`;
 
   // Evaluate explicit assistive fallbacks ensuring assistiveText correctly prioritizes natively over underlying Mantine configurations!
-  const resolvedAssistive = assistiveText || description;
+  const resolvedAssistive = assistiveText || description || helperText;
   const assistiveId = resolvedAssistive ? `${id}-assistive` : undefined;
   const errorId = error ? `${id}-error` : undefined;
 

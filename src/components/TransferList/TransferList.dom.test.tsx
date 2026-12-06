@@ -14,7 +14,7 @@ const data: RecursicaTransferListData = [
   [{ value: "kiwi", label: "Kiwi" }],
 ];
 
-function mount(props: { disabled?: boolean } = {}) {
+function mount(props: { disabled?: boolean; helperText?: string } = {}) {
   const container = document.createElement("div");
   document.body.appendChild(container);
   const root = createRoot(container);
@@ -74,7 +74,7 @@ function typeInto(input: HTMLInputElement, value: string) {
   });
 }
 
-describe("TransferList selection through CheckboxGroup", () => {
+describe("TransferList", () => {
   it("checks rows in both ungrouped and named groups", () => {
     const t = mount();
     expect(t.box("source", "Apple").checked).toBe(false);
@@ -122,6 +122,13 @@ describe("TransferList selection through CheckboxGroup", () => {
     typeInto(search, "");
     expect(t.box("source", "Apple").checked).toBe(true);
     expect(t.box("source", "Banana").checked).toBe(true);
+    t.done();
+  });
+
+  it("shows helperText as assistive text instead of leaking it to the DOM", () => {
+    const t = mount({ helperText: "Pick what to buy" });
+    expect(t.container.textContent).toContain("Pick what to buy");
+    expect(t.container.querySelector("[helpertext]")).toBeNull();
     t.done();
   });
 
