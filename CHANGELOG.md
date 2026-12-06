@@ -1,5 +1,16 @@
 # @recursica/adapter-mantine-v8
 
+## 1.8.0
+
+### Minor Changes
+
+- 424769e: `CheckboxGroup` now always renders Mantine's `Checkbox.Group`, like `SwitchGroup` and `RadioGroup`. Without `value` or `defaultValue` it used to fall back to a layout-only wrapper in which each `Checkbox` could be controlled with its own `checked`; that mode is gone. A grouped `Checkbox` is identified by `value` and its own `checked` is ignored, so control grouped checkboxes with the group's `value`/`onChange`. `TransferList` now controls its rows that way, with no visible change.
+
+### Patch Changes
+
+- 424769e: `helperText` now works as the documented fallback for `assistiveText` on form controls built on `FormControlWrapper` (such as `TransferList`). It used to be passed to the DOM as an unknown attribute, which made React warn, and was never shown.
+- e462c1e: Pagination page buttons now widen to fit multi-digit page numbers. The number used to sit in the Button's fixed icon-sized slot, so long numbers spilled out of it and could be clipped; single digits still render as circles.
+
 ## 1.7.1
 
 ### Patch Changes
