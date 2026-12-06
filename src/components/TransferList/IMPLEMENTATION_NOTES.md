@@ -108,9 +108,14 @@ pane box itself has no focus state to render.
 ## Grouping and search are local, not per-item persisted state
 
 Search filters each pane independently (`sourceSearch`/`targetSearch`); grouped items render under
-a `CheckboxGroup` keyed by `item.group`, ungrouped items render as plain `Checkbox` rows above the
+a `CheckboxGroup` keyed by `item.group`, ungrouped items render in an unlabeled `CheckboxGroup` above the
 groups (alphabetized by group name) — same two-bucket split Forge's reference uses. Selection
 (`sourceSelected`/`targetSelected`) is cleared on every transfer, matching Forge's behavior.
+
+Each `CheckboxGroup` is controlled Mantine-style: its `value` is the pane's selected values among its
+own rows, its `onChange` replaces those values in the pane's selection, and each `Checkbox` carries only
+`value`. Selected items hidden by the search aren't in any group, so filtering keeps them selected.
+Disabled is set on the groups, which Mantine passes to every `Checkbox`.
 
 ## Chevron icons are inline, not a shared icon set entry
 

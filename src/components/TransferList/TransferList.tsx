@@ -1,4 +1,12 @@
-import { forwardRef, useCallback, useId, useMemo, useState } from "react";
+import {
+  forwardRef,
+  useCallback,
+  useId,
+  useMemo,
+  useState,
+  type Dispatch,
+  type SetStateAction,
+} from "react";
 import {
   filterStylingProps,
   type RecursicaOverStyled,
@@ -216,31 +224,13 @@ export const TransferList = forwardRef<HTMLDivElement, TransferListProps>(
       handleChange([[...effectiveData[0], ...effectiveData[1]], []]);
     }, [effectiveData, handleChange]);
 
-    const toggleSourceItem = useCallback((value: string) => {
-      setSourceSelected((prev) => {
-        const next = new Set(prev);
-        if (next.has(value)) next.delete(value);
-        else next.add(value);
-        return next;
-      });
-    }, []);
-
-    const toggleTargetItem = useCallback((value: string) => {
-      setTargetSelected((prev) => {
-        const next = new Set(prev);
-        if (next.has(value)) next.delete(value);
-        else next.add(value);
-        return next;
-      });
-    }, []);
-
     const renderPane = (
       paneId: string,
       paneLabel: string,
       items: RecursicaTransferListItem[],
       allItems: RecursicaTransferListItem[],
       selected: Set<string>,
-      onToggle: (value: string) => void,
+      setSelected: Dispatch<SetStateAction<Set<string>>>,
       search: string,
       onSearchChange: (value: string) => void,
     ) => {
@@ -250,6 +240,42 @@ export const TransferList = forwardRef<HTMLDivElement, TransferListProps>(
         selected.size > 0
           ? `${selected.size} / ${allItems.length}`
           : `${allItems.length}`;
+
+      // Each CheckboxGroup owns the selection of its own rows, Mantine-style: it gets the selected
+      // values among its items and reports the new set, and each Checkbox only names its `value`.
+      // Selected items hidden by the search aren't in the group, so filtering leaves them selected.
+      const renderGroup = (
+        rows: RecursicaTransferListItem[],
+        groupName?: string,
+      ) => {
+        const groupValues = rows.map((item) => item.value);
+        return (
+          <CheckboxGroup
+            key={groupName ?? ""}
+            label={groupName}
+            labelSize={groupName ? "small" : undefined}
+            value={groupValues.filter((value) => selected.has(value))}
+            onChange={(nextValues) =>
+              setSelected((prev) => {
+                const next = new Set(prev);
+                groupValues.forEach((value) => next.delete(value));
+                nextValues.forEach((value) => next.add(value));
+                return next;
+              })
+            }
+            disabled={disabled}
+          >
+            {rows.map((item) => (
+              <Checkbox
+                key={item.value}
+                id={`${id}-${paneId}-${item.value}`}
+                label={item.label}
+                value={item.value}
+              />
+            ))}
+          </CheckboxGroup>
+        );
+      };
 
       return (
         <div className={styles.pane} data-pane={paneId}>
@@ -275,39 +301,11 @@ export const TransferList = forwardRef<HTMLDivElement, TransferListProps>(
               <div className={styles.emptyState}>No items</div>
             )}
 
-            {ungrouped.length > 0 && (
-              <CheckboxGroup>
-                {ungrouped.map((item) => (
-                  <Checkbox
-                    key={item.value}
-                    id={`${id}-${paneId}-${item.value}`}
-                    label={item.label}
-                    checked={selected.has(item.value)}
-                    onChange={() => onToggle(item.value)}
-                    disabled={disabled}
-                  />
-                ))}
-              </CheckboxGroup>
-            )}
+            {ungrouped.length > 0 && renderGroup(ungrouped)}
 
-            {groupNames.map((groupName) => (
-              <CheckboxGroup
-                key={groupName}
-                label={groupName}
-                labelSize="small"
-              >
-                {groups[groupName].map((item) => (
-                  <Checkbox
-                    key={item.value}
-                    id={`${id}-${paneId}-${item.value}`}
-                    label={item.label}
-                    checked={selected.has(item.value)}
-                    onChange={() => onToggle(item.value)}
-                    disabled={disabled}
-                  />
-                ))}
-              </CheckboxGroup>
-            ))}
+            {groupNames.map((groupName) =>
+              renderGroup(groups[groupName], groupName),
+            )}
           </div>
         </div>
       );
@@ -360,7 +358,7 @@ export const TransferList = forwardRef<HTMLDivElement, TransferListProps>(
                 filteredSource,
                 effectiveData[0],
                 sourceSelected,
-                toggleSourceItem,
+                setSourceSelected,
                 sourceSearch,
                 setSourceSearch,
               )}
@@ -406,7 +404,7 @@ export const TransferList = forwardRef<HTMLDivElement, TransferListProps>(
                 filteredTarget,
                 effectiveData[1],
                 targetSelected,
-                toggleTargetItem,
+                setTargetSelected,
                 targetSearch,
                 setTargetSearch,
               )}

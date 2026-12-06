@@ -46,3 +46,5 @@ Checkbox visually aligns to the first line of a wrapping, multi-line label.
 ### Checkbox.Group
 
 `Checkbox.Group` integrates with the same label, description, and error props as other Recursica form components.
+
+The group owns the selection, as `Switch.Group` and `Radio.Group` do: pass `value`/`onChange` (or `defaultValue`) to the group and give each `Checkbox` a `value`. A grouped `Checkbox`'s own `checked`/`onChange` is ignored, so control it through the group, not per item. With neither `value` nor `defaultValue` the group starts with nothing selected.
