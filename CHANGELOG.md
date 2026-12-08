@@ -1,5 +1,15 @@
 # @recursica/adapter-mantine-v8
 
+## 1.9.0
+
+### Minor Changes
+
+- c83789b: Text and Heading: allow `ta`, `w`, `miw` and `maw` without `overStyled`. `fw` stays blocked, because weight comes from the typography token.
+
+### Patch Changes
+
+- c83789b: Text: drop `text-wrap: balance` so body text wraps normally; Heading keeps it.
+
 ## 1.8.1
 
 ### Patch Changes
