@@ -2,6 +2,16 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { FormControlLayout } from "./FormControlLayout";
 import { Switch } from "../Switch/Switch";
 import { Label } from "../Label/Label";
+import { TextField } from "../TextField/TextField";
+import { NumberInput } from "../NumberInput/NumberInput";
+import { Dropdown } from "../Dropdown/Dropdown";
+import { Badge } from "../Badge/Badge";
+import { Button } from "../Button/Button";
+import { Group } from "../Group/Group";
+import { Stack } from "../Stack/Stack";
+import { Heading } from "../Heading/Heading";
+import { Text } from "../Text/Text";
+import { Link } from "../Link/Link";
 
 const meta: Meta<typeof FormControlLayout> = {
   title: "UI-Kit/FormControlLayout",
@@ -115,4 +125,75 @@ export const StackedLayoutWithLabelSmall: Story = {
     ),
     children: <Switch label="Input area content" />,
   },
+};
+
+/**
+ * Fields stacked directly one after another are spaced automatically. The space above each field
+ * comes from that field's own `top-bottom-margin` token. No wrapper or spacer is needed, and the
+ * last field adds no space below itself.
+ */
+export const StackedFieldSpacing: Story = {
+  render: () => (
+    <div style={{ maxWidth: 400 }}>
+      <TextField label="Name" placeholder="Jane Doe" />
+      <Dropdown
+        label="Role"
+        placeholder="Choose a role"
+        data={["Admin", "Editor", "Viewer"]}
+      />
+      <NumberInput label="Seats" placeholder="1" />
+    </div>
+  ),
+};
+
+const trashIcon = (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M3 6h18" />
+    <path d="M8 6V4h8v2" />
+    <path d="M19 6l-1 14H6L5 6" />
+  </svg>
+);
+
+/**
+ * A field inside a row the consumer builds, beside a badge and a button, gets no outer margin, so
+ * it lines up with them. The space between rows comes from the consumer's own layout, here a
+ * `Stack` gap.
+ */
+export const FieldsInComposedRows: Story = {
+  render: () => (
+    <Stack style={{ maxWidth: 480 }}>
+      <Heading order={5}>Labels</Heading>
+      <Text>Each label appears on the record in the order shown.</Text>
+      <Stack>
+        {["Priority", "Owner", "Due date"].map((value, index) => (
+          <Group key={value} wrap="nowrap">
+            <Badge>{index + 1}</Badge>
+            <div style={{ flex: 1 }}>
+              <TextField
+                aria-label={`Label ${index + 1}`}
+                defaultValue={value}
+              />
+            </div>
+            <Button
+              variant="text"
+              icon={trashIcon}
+              aria-label={`Remove label ${index + 1}`}
+            />
+          </Group>
+        ))}
+      </Stack>
+      <Link href="#">Add a label</Link>
+    </Stack>
+  ),
 };
