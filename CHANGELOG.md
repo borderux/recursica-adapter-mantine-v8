@@ -1,5 +1,11 @@
 # @recursica/adapter-mantine-v8
 
+## 1.9.1
+
+### Patch Changes
+
+- 152f2fa: Tabs follow the tab-content-alignment token for plain-text labels; Mantine's label always centered them.
+
 ## 1.9.0
 
 ### Minor Changes
