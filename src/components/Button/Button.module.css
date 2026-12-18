@@ -148,15 +148,24 @@
 
 .section {
   min-width: 0;
-  gap: var(--recursica_ui-kit_components_button_properties_icon-text-gap);
+}
+
+/* The space between an icon and the label is the section's margin on the label side
+   (Mantine sets it to --mantine-spacing-xs); drive it from the icon-text-gap token. */
+.section[data-position="left"] {
+  margin-inline-end: var(
+    --recursica_ui-kit_components_button_properties_icon-text-gap
+  );
+}
+.section[data-position="right"] {
+  margin-inline-start: var(
+    --recursica_ui-kit_components_button_properties_icon-text-gap
+  );
 }
 
 /* Icon-only logic overrides */
 .root[data-recursica-content="icon-only"] .label {
   display: none;
-}
-.root[data-recursica-content="icon-only"] .section {
-  gap: 0;
 }
 .root[data-recursica-content="icon-only"] .section[data-position="left"] {
   margin-inline-end: 0;
