@@ -90,6 +90,7 @@ export const WithAction: Story = {
 export const WithActionLongMessage: Story = {
   args: {
     variant: "default",
+    title: "Update Available",
     children:
       "A new version of the application is available to download. Please restart your browser to apply the latest security patches and feature updates. If you ignore this message, the update will automatically install during your next session.",
     action: (
