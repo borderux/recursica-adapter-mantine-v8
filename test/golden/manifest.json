@@ -182,6 +182,12 @@
   "ui-kit-chip--selected": {
     "createdAt": "2026-10-08T17:34:59.036Z"
   },
+  "ui-kit-chip--short-label": {
+    "createdAt": "2026-12-21T22:24:14.814Z"
+  },
+  "ui-kit-chip--short-label-selected": {
+    "createdAt": "2026-12-21T22:24:16.526Z"
+  },
   "ui-kit-chip--unselected": {
     "createdAt": "2026-10-08T17:35:00.943Z"
   },
