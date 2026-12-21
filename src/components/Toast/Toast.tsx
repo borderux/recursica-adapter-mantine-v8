@@ -20,8 +20,18 @@ import { type RecursicaToastProps } from "@recursica/adapter-common";
  */
 export type ToastProps = RecursicaOverStyled<
   Omit<MantineNotificationProps, "color" | "radius" | "variant" | "loading"> &
-    RecursicaToastProps
+    RecursicaToastProps &
+    ToastActionProps
 >;
+
+/**
+ * The `action` slot. Declared here as well as in `RecursicaToastProps` so it works
+ * with versions of `@recursica/adapter-common` that predate the slot.
+ */
+interface ToastActionProps {
+  /** Rendered after the message, before the close button. Typically a small button. */
+  action?: React.ReactNode;
+}
 
 export const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
   function Toast(
@@ -29,6 +39,8 @@ export const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
       overStyled = false,
       variant = "default",
       withCloseButton = true,
+      action,
+      children,
       ...rest
     },
     ref,
@@ -76,7 +88,18 @@ export const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
         data-recursica-styles={variant}
         classNames={mergedClassNames}
         loading={false}
-      />
+      >
+        {action == null || action === false ? (
+          children
+        ) : (
+          // Mantine's Notification has no action slot, so the message and the action share
+          // a row inside its description, which sits right before the close button.
+          <div className={styles.messageRow}>
+            <div className={styles.message}>{children}</div>
+            <div className={styles.action}>{action}</div>
+          </div>
+        )}
+      </MantineNotification>
     );
   },
 );

@@ -49,3 +49,11 @@ If consumers explicitly require a loading toast, they must manually inject a `<L
 - `Toast.tsx` sets `data-recursica="toast"` and `data-recursica-styles={variant}` on the Mantine root. The CSS has no per-variant blocks.
 - `data-variant` stays on the root only so Mantine does not apply its own styling.
 - Elevation is read from the generic `elevation` root name.
+
+---
+
+## 6. Action slot
+
+**Decision:** `action` renders inside Mantine's `description`, in a flex row with the message.
+
+**Implementation:** Mantine's `Notification` has a fixed layout (icon, body, close button) and no slot for an action. The description is the last item in the body, and the body sits right before the close button, so a row of `[message][action]` inside the description gives `[icon] message [action] [close]`. The row uses the Toast's `spacing` token as its gap and the action container takes the `colors_button` token. The row is only rendered when `action` is set, so toasts without one have the same DOM as before. `action` is declared locally on `ToastProps` as well as in `RecursicaToastProps`, so it type-checks against versions of `@recursica/adapter-common` that predate it.

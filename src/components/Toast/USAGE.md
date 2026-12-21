@@ -48,3 +48,22 @@ All Recursica components in the `@recursica/adapter-mantine-v8` package adhere s
 `Toast` can be used directly for a static or inline message, or wired up to `@mantine/notifications` for dynamic popups. The `variant` prop (`"default" | "error" | "success"`) controls the toast's color treatment.
 
 The `loading` state is not supported. If a loading toast is needed, pass a `<Loader />` component into the `icon` slot instead.
+
+### Action slot
+
+Pass a node to `action` to put a control, usually a small button, beside the message. The layout is `[icon] message [action] [close]`, with the Toast's `spacing` token between items.
+
+```tsx
+<Toast
+  variant="default"
+  action={
+    <Button variant="text" size="small" onClick={upgrade}>
+      Upgrade
+    </Button>
+  }
+>
+  A new version is available.
+</Toast>
+```
+
+The action's container takes the Toast's `button` color, so plain text and icons inside it pick that up. A Recursica `Button` keeps its own variant colors. When a `title` is set, the action sits beside the message, under the title. Toasts without `action` render as before.

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { Toast } from "./Toast";
+import { Button } from "../Button";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type ToastStoryArgs = Record<string, any>;
@@ -56,6 +57,26 @@ export const WithIcon: Story = {
     children:
       "You must complete your profile setup before accessing this feature.",
     icon: "⚠️",
+  },
+  parameters: {
+    controls: { disable: true },
+  },
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  render: ({ withLayer, layer, ...args }: ToastStoryArgs) => {
+    return <Toast {...args} />;
+  },
+};
+
+export const WithAction: Story = {
+  args: {
+    variant: "default",
+    children: "A new version is available.",
+    action: (
+      <Button variant="text" size="small">
+        Upgrade
+      </Button>
+    ),
+    withCloseButton: true,
   },
   parameters: {
     controls: { disable: true },

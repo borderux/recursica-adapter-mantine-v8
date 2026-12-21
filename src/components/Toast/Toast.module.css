@@ -115,3 +115,26 @@
     --recursica_ui-kit_components_toast_properties_text_text-transform
   );
 }
+
+/* ======================================
+   ACTION SLOT
+   Only rendered when the `action` prop is set: [icon] message [action] [close]
+   ====================================== */
+
+.messageRow {
+  display: flex;
+  align-items: center;
+  gap: var(--recursica_ui-kit_components_toast_properties_spacing);
+}
+
+.message {
+  flex: 1;
+  min-width: 0;
+}
+
+.action {
+  flex: none;
+  display: flex;
+  align-items: center;
+  color: var(--recursica_ui-kit_components_toast_properties_colors_button);
+}
