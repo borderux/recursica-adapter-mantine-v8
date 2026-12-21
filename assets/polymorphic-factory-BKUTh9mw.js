@@ -1,0 +1,1 @@
+import{r as e,j as p}from"./iframe-DW06j6cI.js";import{a as i}from"./factory-jxCtl_Yp.js";function x(o){const t=e.forwardRef(o);return t.withProps=n=>{const r=e.forwardRef((s,a)=>p.jsx(t,{...n,...s,ref:a}));return r.extend=t.extend,r.displayName=`WithProps(${t.displayName})`,r},t.extend=i,t}export{x as p};
