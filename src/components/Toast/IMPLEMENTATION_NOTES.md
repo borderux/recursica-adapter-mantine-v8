@@ -62,4 +62,4 @@ If consumers explicitly require a loading toast, they must manually inject a `<L
 - sets the description to `display: contents`, so the message and action become grid items while still inheriting the description's text styles;
 - puts the title and message in column 1 and the action in column 2, spanning both rows when there is a title.
 
-The body is centered in the root and the action is centered in the body, so the action is level with the close button however long the message is. The action container takes the `colors_button` token. Without `action`, none of this applies and the DOM is the same as before. `action` is declared locally on `ToastProps` as well as in `RecursicaToastProps`, so it type-checks against versions of `@recursica/adapter-common` that predate it.
+The body is centered in the root and the action is centered in the body, so the action is level with the close button however long the message is. The action container takes the `colors_button` token. Without `action`, none of this applies and the DOM is the same as before. `action` comes from `RecursicaToastProps` in `@recursica/adapter-common` (1.7.0 and later).

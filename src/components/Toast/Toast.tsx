@@ -20,18 +20,8 @@ import { type RecursicaToastProps } from "@recursica/adapter-common";
  */
 export type ToastProps = RecursicaOverStyled<
   Omit<MantineNotificationProps, "color" | "radius" | "variant" | "loading"> &
-    RecursicaToastProps &
-    ToastActionProps
+    RecursicaToastProps
 >;
-
-/**
- * The `action` slot. Declared here as well as in `RecursicaToastProps` so it works
- * with versions of `@recursica/adapter-common` that predate the slot.
- */
-interface ToastActionProps {
-  /** Rendered after the message, before the close button. Typically a small button. */
-  action?: React.ReactNode;
-}
 
 export const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
   function Toast(
