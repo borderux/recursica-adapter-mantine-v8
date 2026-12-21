@@ -82,6 +82,24 @@ export const ErrorSelected: Story = {
   render: (args: ChipStoryProps) => <Chip {...args} onChange={() => {}} />,
 };
 
+// Labels shorter than the min-width token: the chip stretches to min-width and the label
+// stays centered.
+export const ShortLabel: Story = {
+  args: {
+    children: "v2",
+    checked: false,
+  },
+  render: (args: ChipStoryProps) => <Chip {...args} />,
+};
+
+export const ShortLabelSelected: Story = {
+  args: {
+    children: "v2",
+    checked: true,
+  },
+  render: (args: ChipStoryProps) => <Chip {...args} onChange={() => {}} />,
+};
+
 export const Removable: Story = {
   args: {
     children: "Dismissible",

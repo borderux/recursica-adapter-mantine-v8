@@ -105,10 +105,10 @@
     "createdAt": "2026-10-28T15:15:26.001Z"
   },
   "ui-kit-button--full-width-variants": {
-    "createdAt": "2026-10-28T15:15:27.884Z"
+    "createdAt": "2026-12-21T22:43:55.175Z"
   },
   "ui-kit-button--full-width-with-icon": {
-    "createdAt": "2026-10-28T15:15:29.650Z"
+    "createdAt": "2026-12-21T22:43:56.886Z"
   },
   "ui-kit-button--icon-only": {
     "createdAt": "2026-10-08T17:34:14.962Z"
@@ -129,7 +129,7 @@
     "createdAt": "2026-10-08T17:34:24.021Z"
   },
   "ui-kit-button--text-with-icon": {
-    "createdAt": "2026-10-08T17:34:25.991Z"
+    "createdAt": "2026-12-21T22:43:58.529Z"
   },
   "ui-kit-button--truncated-label": {
     "createdAt": "2026-10-08T17:34:27.895Z"
@@ -181,6 +181,12 @@
   },
   "ui-kit-chip--selected": {
     "createdAt": "2026-10-08T17:34:59.036Z"
+  },
+  "ui-kit-chip--short-label": {
+    "createdAt": "2026-12-21T22:24:14.814Z"
+  },
+  "ui-kit-chip--short-label-selected": {
+    "createdAt": "2026-12-21T22:24:16.526Z"
   },
   "ui-kit-chip--unselected": {
     "createdAt": "2026-10-08T17:35:00.943Z"
@@ -489,7 +495,7 @@
     "createdAt": "2026-12-04T03:36:29.730Z"
   },
   "ui-kit-pagination--with-text-labels": {
-    "createdAt": "2026-12-04T03:36:31.557Z"
+    "createdAt": "2026-12-21T22:44:00.268Z"
   },
   "ui-kit-panel--default": {
     "createdAt": "2026-10-16T20:02:43.343Z"

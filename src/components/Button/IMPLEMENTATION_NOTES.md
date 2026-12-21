@@ -26,6 +26,14 @@ Decisions and design tweaks for the Recursica Button that go beyond the Componen
 
 ---
 
+## Icon-to-label spacing
+
+**Decision:** The space between an icon and the label comes from the `icon-text-gap` token.
+
+**How:** Mantine spaces a section from the label with the section's margin on the label side (`margin-inline-end` for `data-position="left"`, `margin-inline-start` for `"right"`), set to `--mantine-spacing-xs`. `Button.module.css` sets that margin to `--recursica_ui-kit_components_button_properties_icon-text-gap`. A `gap` on `.section` does nothing, because the section holds only the icon. The icon-only rules still zero both margins. `Button.iconTextGap.dom.test.tsx` measures the distance for left and right icons.
+
+---
+
 ## Label truncation at max-width
 
 **Decision:** When the button hits its Recursica max-width (500px), the label truncates with an ellipsis instead of wrapping.

@@ -116,3 +116,14 @@ only renders when `!checked`, so Mantine's native checkmark overlays/replaces it
 to its left. Required destructuring `checked` explicitly (previously left in `...rest` and passed
 through opaquely) so the render condition and the explicit `checked` prop on `<MantineChip>` stay
 in sync.
+
+### Short labels sat at the left of the chip (2026-12-09)
+
+A label narrower than the `min-width` token (48px), such as "v2", rendered at the left edge of the
+chip with the leftover space on the right. `.label`'s `justify-content: center` has no effect,
+because `.innerWrapper` is `width: 100%` and `.children` has `flex-grow: 1`, so the children span
+always fills the chip and its text starts at the span's left edge. None of the stories used a label
+short enough to hit `min-width`, so the goldens never showed it. Fixed with `text-align: center` on
+`.children`: `flex-grow` stays, so ellipsis truncation and the delete icon's position at the right
+edge are unchanged. `Chip.dom.test.tsx` covers it, and the `ShortLabel` and `ShortLabelSelected`
+stories show it.

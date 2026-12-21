@@ -150,6 +150,8 @@
 .children {
   flex-grow: 1;
   min-width: 0; /* HARDCODE: a flex child needs this for text-overflow: ellipsis to engage at all */
+  text-align: center; /* HARDCODE: a label shorter than the min-width token would otherwise sit at
+    the left of the stretched chip, since flex-grow makes .children fill it */
   text-overflow: ellipsis;
   overflow-x: clip; /* HARDCODE: text-overflow: ellipsis only needs the x-axis clipped — clipping
     y too (plain `overflow: hidden`) cut off descenders (e.g. the "g" in "image.png") whenever the
