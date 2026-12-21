@@ -1,5 +1,8 @@
 /* HARDCODED VALUES:
    - border-style: solid. Baseline so the per-variant border-color tokens actually render.
+   - Action slot layout (only with `data-with-action`): the body's two-column grid
+     (`minmax(0, 1fr) auto`), the action's row span, `display: contents` on the description,
+     and `min-width: 0` on the message. Structural layout, not design values; no token applies.
  */
 
 /* ======================================
@@ -114,4 +117,46 @@
   text-transform: var(
     --recursica_ui-kit_components_toast_properties_text_text-transform
   );
+}
+
+/* ======================================
+   ACTION SLOT
+   Only applies when the `action` prop is set: [icon] title/message [action] [close]
+   The body becomes a grid, the description is flattened into it (display: contents keeps
+   its text styles inherited), and the action spans every row so it centers on the whole
+   toast, level with the close button.
+   ====================================== */
+
+.root[data-with-action] {
+  & .body {
+    display: grid; /* HARDCODE: action slot layout; no token applies */
+    grid-template-columns: minmax(0, 1fr) auto; /* HARDCODE: message fills, action hugs its content */
+    column-gap: var(--recursica_ui-kit_components_toast_properties_spacing);
+    align-items: center;
+  }
+
+  & .title,
+  & .message {
+    grid-column: 1;
+  }
+
+  & .message {
+    min-width: 0; /* HARDCODE: lets long messages wrap instead of pushing the action out */
+  }
+
+  & .description {
+    display: contents; /* HARDCODE: puts the message and action into the body's grid */
+  }
+
+  & .action {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    color: var(--recursica_ui-kit_components_toast_properties_colors_button);
+  }
+
+  &[data-with-title] .action {
+    grid-row: 1 / span 2; /* HARDCODE: spans the title and message rows */
+  }
 }
