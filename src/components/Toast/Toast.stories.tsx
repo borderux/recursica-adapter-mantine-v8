@@ -36,6 +36,10 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+// Static stories lock down the Toast's main axes: an icon (WithIcon) and the action slot,
+// with a short message (WithAction) and with a title and a long message
+// (WithActionLongMessage), which checks the action stays level with the close button.
+
 export const Default: Story = {
   args: {
     variant: "default",
