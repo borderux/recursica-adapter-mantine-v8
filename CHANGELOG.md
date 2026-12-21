@@ -1,5 +1,12 @@
 # @recursica/adapter-mantine-v8
 
+## 1.10.2
+
+### Patch Changes
+
+- 5aa8b8b: Button: the `icon-text-gap` token now sets the space between the icon and the label. It was applied as a `gap` inside the icon's section, where it had no effect, so buttons always used Mantine's 10px.
+- 5aa8b8b: Chip centers labels shorter than its min-width; they used to sit at the left of the chip.
+
 ## 1.10.1
 
 ### Patch Changes
