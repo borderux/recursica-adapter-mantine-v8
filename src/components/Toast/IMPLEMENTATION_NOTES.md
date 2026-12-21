@@ -54,6 +54,12 @@ If consumers explicitly require a loading toast, they must manually inject a `<L
 
 ## 6. Action slot
 
-**Decision:** `action` renders inside Mantine's `description`, in a flex row with the message.
+**Decision:** With an `action`, the Mantine body becomes a two-column grid. The action spans every row, so it centers on the whole toast, level with the close button.
 
-**Implementation:** Mantine's `Notification` has a fixed layout (icon, body, close button) and no slot for an action. The description is the last item in the body, and the body sits right before the close button, so a row of `[message][action]` inside the description gives `[icon] message [action] [close]`. The row uses the Toast's `spacing` token as its gap and the action container takes the `colors_button` token. The row is only rendered when `action` is set, so toasts without one have the same DOM as before. `action` is declared locally on `ToastProps` as well as in `RecursicaToastProps`, so it type-checks against versions of `@recursica/adapter-common` that predate it.
+**Implementation:** Mantine's `Notification` has a fixed layout (icon, body, close button) and no slot for an action. The root is a flex row with `align-items: center`, so the close button centers on the toast. When `action` is set, `Toast` renders `[message][action]` as the description's children and sets `data-with-action` (and `data-with-title` when there is a title) on the root. The CSS then:
+
+- makes the body a grid of `minmax(0, 1fr) auto`, with the `spacing` token as the column gap;
+- sets the description to `display: contents`, so the message and action become grid items while still inheriting the description's text styles;
+- puts the title and message in column 1 and the action in column 2, spanning both rows when there is a title.
+
+The body is centered in the root and the action is centered in the body, so the action is level with the close button however long the message is. The action container takes the `colors_button` token. Without `action`, none of this applies and the DOM is the same as before. `action` is declared locally on `ToastProps` as well as in `RecursicaToastProps`, so it type-checks against versions of `@recursica/adapter-common` that predate it.

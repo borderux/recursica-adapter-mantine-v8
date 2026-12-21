@@ -36,29 +36,68 @@ function renderToast(props: ToastProps) {
   return container;
 }
 
+const LONG =
+  "A new version of the application is available to download. Please restart your browser to apply the latest security patches and feature updates. If you ignore this message, the update will automatically install during your next session.";
+
+function centerY(el: Element) {
+  const r = el.getBoundingClientRect();
+  return r.top + r.height / 2;
+}
+
+function parts(container: HTMLElement) {
+  const action = Array.from(container.querySelectorAll("button")).find(
+    (b) => b.textContent === "Upgrade",
+  )!;
+  const message = action.parentElement!.previousElementSibling!;
+  const close = container.querySelector(".mantine-Notification-closeButton")!;
+  const root = container.querySelector(".mantine-Notification-root")!;
+  return { action, message, close, root };
+}
+
 describe("Toast action slot", () => {
-  it("renders the action beside the message, before the close button", () => {
+  it.each([
+    ["a short message", { children: "A new version is available" }],
+    [
+      "a title and a long message",
+      { title: "Update Available", children: LONG },
+    ],
+  ])(
+    "with %s, centers the action on the toast, level with the close button",
+    (_, props) => {
+      const container = renderToast({
+        ...props,
+        action: <button type="button">Upgrade</button>,
+      });
+      const { action, message, close, root } = parts(container);
+
+      expect(Math.abs(centerY(action) - centerY(close))).toBeLessThan(1);
+      expect(Math.abs(centerY(action) - centerY(root))).toBeLessThan(1);
+
+      const m = message.getBoundingClientRect();
+      const a = action.getBoundingClientRect();
+      const c = close.getBoundingClientRect();
+      expect(a.left).toBeGreaterThanOrEqual(m.right + 12);
+      expect(c.left).toBeGreaterThanOrEqual(a.right);
+      expect(getComputedStyle(action.parentElement!).color).toBe(
+        "rgb(1, 2, 3)",
+      );
+    },
+  );
+
+  it("puts the title above the message, beside the action", () => {
     const container = renderToast({
-      children: "A new version is available",
+      title: "Update Available",
+      children: LONG,
       action: <button type="button">Upgrade</button>,
     });
-    const action = Array.from(container.querySelectorAll("button")).find(
-      (b) => b.textContent === "Upgrade",
-    )!;
-    const message = action.parentElement!.previousElementSibling!;
-    const close = container.querySelector(".mantine-Notification-closeButton")!;
-    expect(action.textContent).toBe("Upgrade");
-
-    const m = message.getBoundingClientRect();
-    const a = action.getBoundingClientRect();
-    const c = close.getBoundingClientRect();
-    // Same row: vertical centers line up rather than the action dropping below.
-    expect(
-      Math.abs(m.top + m.height / 2 - (a.top + a.height / 2)),
-    ).toBeLessThan(2);
-    expect(a.left).toBeGreaterThanOrEqual(m.right + 12);
-    expect(c.left).toBeGreaterThanOrEqual(a.right);
-    expect(getComputedStyle(action.parentElement!).color).toBe("rgb(1, 2, 3)");
+    const { action, message } = parts(container);
+    const title = container.querySelector(".mantine-Notification-title")!;
+    expect(title.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      message.getBoundingClientRect().top + 0.5,
+    );
+    expect(title.getBoundingClientRect().right).toBeLessThanOrEqual(
+      action.getBoundingClientRect().left,
+    );
   });
 
   it("leaves a toast without an action unchanged", () => {

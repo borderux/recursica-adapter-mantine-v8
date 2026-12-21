@@ -59,6 +59,14 @@ export const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
     );
 
     // Bind CSS module classes to Mantine's internal classNames API
+    // Mantine's Notification has no action slot. With an action, the body becomes a two-column
+    // grid and the description is flattened into it, so the action spans the title and message
+    // rows and centers on the whole toast, like the close button. See IMPLEMENTATION_NOTES.md.
+    const hasAction = action != null && action !== false;
+    const hasTitle = Boolean(
+      (sanitizedProps as { title?: React.ReactNode }).title,
+    );
+
     const mergedClassNames = mergeClassNames(
       {
         root: styles.root,
@@ -86,18 +94,18 @@ export const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
         data-variant={variant}
         data-recursica="toast"
         data-recursica-styles={variant}
+        data-with-action={hasAction || undefined}
+        data-with-title={hasAction && hasTitle ? true : undefined}
         classNames={mergedClassNames}
         loading={false}
       >
-        {action == null || action === false ? (
-          children
-        ) : (
-          // Mantine's Notification has no action slot, so the message and the action share
-          // a row inside its description, which sits right before the close button.
-          <div className={styles.messageRow}>
+        {hasAction ? (
+          <>
             <div className={styles.message}>{children}</div>
             <div className={styles.action}>{action}</div>
-          </div>
+          </>
+        ) : (
+          children
         )}
       </MantineNotification>
     );

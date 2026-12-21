@@ -118,22 +118,44 @@
 
 /* ======================================
    ACTION SLOT
-   Only rendered when the `action` prop is set: [icon] message [action] [close]
+   Only applies when the `action` prop is set: [icon] title/message [action] [close]
+   The body becomes a grid, the description is flattened into it (display: contents keeps
+   its text styles inherited), and the action spans every row so it centers on the whole
+   toast, level with the close button.
    ====================================== */
 
-.messageRow {
-  display: flex;
-  align-items: center;
-  gap: var(--recursica_ui-kit_components_toast_properties_spacing);
+.root[data-with-action] {
+  & .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--recursica_ui-kit_components_toast_properties_spacing);
+    align-items: center;
+  }
+
+  & .title,
+  & .message {
+    grid-column: 1;
+  }
+
+  & .description {
+    display: contents;
+  }
+
+  & .action {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+.root[data-with-action][data-with-title] .action {
+  grid-row: 1 / span 2;
 }
 
 .message {
-  flex: 1;
   min-width: 0;
 }
 
 .action {
-  flex: none;
   display: flex;
   align-items: center;
   color: var(--recursica_ui-kit_components_toast_properties_colors_button);

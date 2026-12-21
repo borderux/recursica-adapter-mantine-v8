@@ -66,4 +66,4 @@ Pass a node to `action` to put a control, usually a small button, beside the mes
 </Toast>
 ```
 
-The action's container takes the Toast's `button` color, so plain text and icons inside it pick that up. A Recursica `Button` keeps its own variant colors. When a `title` is set, the action sits beside the message, under the title. Toasts without `action` render as before.
+The action's container takes the Toast's `button` color, so plain text and icons inside it pick that up. A Recursica `Button` keeps its own variant colors. The action is centered on the whole toast, level with the close button, beside both the title and the message. Toasts without `action` render as before.
