@@ -86,3 +86,24 @@ export const WithAction: Story = {
     return <Toast {...args} />;
   },
 };
+
+export const WithActionLongMessage: Story = {
+  args: {
+    variant: "default",
+    children:
+      "A new version of the application is available to download. Please restart your browser to apply the latest security patches and feature updates. If you ignore this message, the update will automatically install during your next session.",
+    action: (
+      <Button variant="text" size="small">
+        Upgrade
+      </Button>
+    ),
+    withCloseButton: true,
+  },
+  parameters: {
+    controls: { disable: true },
+  },
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  render: ({ withLayer, layer, ...args }: ToastStoryArgs) => {
+    return <Toast {...args} />;
+  },
+};
