@@ -39,3 +39,21 @@ gap; no regression on Default/Outline/Pills/Vertical stories.
 - Pills and outline use the token `border-size`/`border-color` (outline via Mantine's `--tab-border-color`; the list line under the tabs is still Mantine's). The default variant's border still comes from Mantine's indicator lines (unchanged). `--tabs-color` on `.tab` feeds Mantine's
   default-variant active border.
 - Disabled sets `data-recursica-disabled`; opacity is read from the `tabs-item` `opacity` root name (fallback `1`).
+
+## Plain-text labels ignored `tab-content-alignment` (2026-12-15)
+
+**Reported symptom:** in Recursica Forge, vertical tabs with plain-text labels showed their text
+centered even though the vertical `tab-content-alignment` token is `left`
+(borderux/recursica-forge#509). Tabs whose label wrapped its text in a `display: flex` element
+looked left-aligned.
+
+**What was actually happening:** `.tab` applies the token through `justify-content`, but
+`@mantine/core`'s own `.tabLabel` rule is `flex: 1; text-align: center`. The label stretched
+across the whole tab, so `justify-content` had no free space to distribute, and the label then
+centered its own text. A flex child inside the label ignores `text-align`, which is why wrapped
+labels looked correct by accident.
+
+**Fix:** map Mantine's `tabLabel` slot to a module class and set `flex: 0 1 auto` on it, so the
+label is only as wide as its text and the tab's token-driven `justify-content` places it. This
+keeps `center` and `right` working, unlike overriding `text-align`, which would have lost the
+centering horizontal tabs get today.

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { Toast } from "./Toast";
+import { Button } from "../Button";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type ToastStoryArgs = Record<string, any>;
@@ -35,6 +36,10 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+// Static stories lock down the Toast's main axes: an icon (WithIcon) and the action slot,
+// with a short message (WithAction) and with a title and a long message
+// (WithActionLongMessage), which checks the action stays level with the close button.
+
 export const Default: Story = {
   args: {
     variant: "default",
@@ -56,6 +61,48 @@ export const WithIcon: Story = {
     children:
       "You must complete your profile setup before accessing this feature.",
     icon: "⚠️",
+  },
+  parameters: {
+    controls: { disable: true },
+  },
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  render: ({ withLayer, layer, ...args }: ToastStoryArgs) => {
+    return <Toast {...args} />;
+  },
+};
+
+export const WithAction: Story = {
+  args: {
+    variant: "default",
+    children: "A new version is available.",
+    action: (
+      <Button variant="text" size="small">
+        Upgrade
+      </Button>
+    ),
+    withCloseButton: true,
+  },
+  parameters: {
+    controls: { disable: true },
+  },
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  render: ({ withLayer, layer, ...args }: ToastStoryArgs) => {
+    return <Toast {...args} />;
+  },
+};
+
+export const WithActionLongMessage: Story = {
+  args: {
+    variant: "default",
+    title: "Update Available",
+    children:
+      "A new version of the application is available to download. Please restart your browser to apply the latest security patches and feature updates. If you ignore this message, the update will automatically install during your next session.",
+    action: (
+      <Button variant="text" size="small">
+        Upgrade
+      </Button>
+    ),
+    withCloseButton: true,
   },
   parameters: {
     controls: { disable: true },

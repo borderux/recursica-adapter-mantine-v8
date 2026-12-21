@@ -1,5 +1,21 @@
 # @recursica/adapter-mantine-v8
 
+## 1.10.1
+
+### Patch Changes
+
+- ce834cc: Upgrade `@recursica/adapter-common` to 1.8.0. The bundle no longer includes the dev-only overStyled highlight (style injection and the `window.recursica` console toggle) or build-time environment values. The `overStyled` prop works as before.
+
+## 1.10.0
+
+### Minor Changes
+
+- 4a11cff: Toast takes an `action` slot: a node, typically a small button, rendered after the message and before the close button.
+
+### Patch Changes
+
+- 152f2fa: Tabs follow the tab-content-alignment token for plain-text labels; Mantine's label always centered them.
+
 ## 1.9.0
 
 ### Minor Changes

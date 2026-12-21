@@ -137,6 +137,13 @@
   margin-inline: 0;
 }
 
+/* Mantine core stretches the label (flex: 1) and centers its text, so the tab's
+   justify-content (tab-content-alignment token) has nothing to move. Size the label to its
+   content so the token decides where it sits. */
+.root .tabLabel {
+  flex: 0 1 auto;
+}
+
 .root .tab svg {
   width: var(--recursica_ui-kit_components_tabs-item_properties_icon-size);
   height: var(--recursica_ui-kit_components_tabs-item_properties_icon-size);
