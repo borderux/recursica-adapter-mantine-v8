@@ -3,11 +3,19 @@
 .root {
   display: flex;
   margin: 0; /* Hardcoded structural reset */
-  margin-bottom: var(
+  padding: 0; /* Hardcoded structural reset */
+}
+
+/* Space between fields goes only between two fields that sit next to each other. A field on its
+   own, or in a row beside other elements (a badge, a button), gets no outer margin, so it lines up
+   with what is around it. The forms rules allow one field per row, so two adjacent field roots are
+   always stacked. The space comes from the lower field's `top-bottom-margin` token, which each
+   component maps onto --form-control-margin-bottom (the name predates this rule). */
+.root + .root {
+  margin-top: var(
     --form-control-margin-bottom,
     var(--recursica_ui-kit_globals_form_properties_vertical-item-gap, 0)
   );
-  padding: 0; /* Hardcoded structural reset */
 }
 
 /* Base Structural Stacked Layout */
