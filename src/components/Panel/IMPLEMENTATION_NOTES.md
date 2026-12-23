@@ -154,3 +154,13 @@ Panel has no `data-recursica` contract of its own: the export defines `--recursi
 **Problem:** Mantine's Modal and Drawer each listen for Escape on `window` (capture phase), so with a Modal open over a Panel, one Escape closed both. Mantine's Drawer content also hardcodes `role="dialog"` and `aria-modal="true"` after spreading props, so screen readers treated the page behind the non-modal Panel as inert.
 
 **Implementation:** Panel and Modal pass `closeOnEscape={false}` to Mantine and call `useTopmostEscape` (`src/utils/useTopmostEscape.ts`). It keeps open Panels and Modals in opening order and closes only the last one. It ignores an Escape that was already `preventDefault`ed or whose target has `data-mantine-stop-propagation="true"` (Mantine sets this on an open Combobox target and on Menu items). A topmost Modal with `closeOnEscape={false}` still swallows the Escape. Panel removes `aria-modal` with a callback ref on `Drawer.Content`; `role="dialog"` stays, since a non-modal dialog named by its title is valid ARIA. Covered by `src/components/Modal/Overlay.escape.dom.test.tsx` (`npm run test:dom`).
+
+---
+
+## 13. Content-sized width, bounded by the min-width and max-width tokens (2026-12-23)
+
+**History:** Until 2026-10-06 the panel used Mantine's default drawer size (440px). That change set `size` to the `max-width` token so the token visibly changed the panel, but then every panel opened at its maximum (960px), and `min-width` never applied (#101). #100 proposed a caller `width` prop instead; it was not adopted.
+
+**Decision:** The panel's content sets its width. The `min-width` token and `min(max-width, 100vw)` bound it; neither sets it. Callers cannot set a width or size: `size` and `style` are omitted from the props type, and `size` is set after the props spread. The ui-kit has no Panel `width` token, and min/max tokens only mean something if something other than a fixed value sets the width. Don't set `size` to either token again.
+
+**Implementation:** `Panel.tsx` passes `size="auto"`. Mantine has no `auto` drawer size, so `getSize` turns it into `var(--drawer-size-auto)`; `.root` defines `--drawer-size-auto: auto`, which gives `.content` `flex: 0 0 auto`. The variable must be on the root, because `var()` inside `--drawer-size` resolves where Mantine declares it (the root's inline style). Text that does not wrap, such as a long title, pushes the panel to `max-width`, where the title truncates.

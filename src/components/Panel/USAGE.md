@@ -48,6 +48,10 @@ All Recursica components in the `@recursica/adapter-mantine-v8` package adhere s
 
 Use the `placement` prop (not `position`) to choose which edge the panel slides in from: `"left"`, `"right"`, `"top"`, or `"bottom"`. It defaults to `"right"`.
 
+### Width
+
+The panel is as wide as its content, between the Panel `min-width` and `max-width` tokens (and never wider than the viewport). There is no width or size prop. To make a panel narrower, constrain its content: long unbroken lines, such as a long title, push it to `max-width`.
+
 ### Header: required title and Close button
 
 `title` and `onClose` are required. The header always renders the title and an icon-only Recursica Close button with `aria-label="Close"`; pass `closeButtonAriaLabel` to translate it. There is no prop to hide the Close button.

@@ -119,6 +119,7 @@ const PanelBase = function Panel({
               ? styles.contentTop
               : styles.contentBottom
       }`,
+      root: styles.root,
       header: styles.header,
       title: wrapHeaderText ? styles.titleTruncate : styles.title,
       close: styles.close,
@@ -132,7 +133,10 @@ const PanelBase = function Panel({
     <MantineDrawer.Root
       {...(sanitizedProps as unknown as MantineDrawerRootProps)}
       onClose={onClose}
-      size="var(--recursica_ui-kit_components_panel_properties_max-width)"
+      /* Content-sized: "auto" resolves to `--drawer-size-auto` (set to `auto` on `.root`), so the
+         content's width comes from what is in it, bounded by the min-width and max-width tokens in
+         `.content`. Set after the props spread so callers can't size the panel. */
+      size="auto"
       position={placement} /* Recursica default: right; Mantine default: left */
       keepMounted={keepMounted}
       /* Always non-modal and overlay-less: the page behind stays usable. Escape is handled by

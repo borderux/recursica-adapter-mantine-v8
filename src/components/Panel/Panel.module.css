@@ -28,6 +28,18 @@
  */
 
 /* ======================================
+   PANEL ROOT
+   ====================================== */
+
+/* Mantine has no "auto" drawer size: `size="auto"` becomes `var(--drawer-size-auto)`, which it
+   never defines. Defining it here gives the content `flex: 0 0 auto`, so the panel is as wide as
+   its content, and `.content`'s min-width / max-width tokens bound that width. It must be set on
+   the root, where Mantine declares `--drawer-size`. */
+.root {
+  --drawer-size-auto: auto;
+}
+
+/* ======================================
    PANEL CONTENT (outer drawer container)
    ====================================== */
 
