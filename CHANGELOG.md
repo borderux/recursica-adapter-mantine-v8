@@ -1,5 +1,11 @@
 # @recursica/adapter-mantine-v8
 
+## 1.10.3
+
+### Patch Changes
+
+- 0629acd: Panel: width now comes from the panel's content, bounded by the Panel `min-width` and `max-width` tokens (and the viewport width). Panels no longer always open at `max-width`. Callers still can't set a width.
+
 ## 1.10.2
 
 ### Patch Changes
