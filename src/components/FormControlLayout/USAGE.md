@@ -42,3 +42,13 @@ All Recursica components in the `@recursica/adapter-mantine-v8` package adhere s
 ## Styling contract
 
 The label column (`.leftSection`) sets `data-recursica="label"` with `data-recursica-layouts` (the `formLayout`) and `data-recursica-sizes` (the `labelSize`). It reads only the stable root names `--recursica_ui-kit_components_label_properties_{width,min-height,bottom-padding,vertical-padding,gutter}`. `bottom-padding` exists only for stacked; `vertical-padding` and `gutter` only for side-by-side, so each is read only under the matching `data-form-layout`.
+
+## Space between fields
+
+A form control has no outer margin of its own. It gets space above it only when another form control sits directly before it (the CSS rule `.root + .root`). That gives three cases:
+
+- **Fields stacked in a form** are spaced automatically. The space above each field comes from that field's own `top-bottom-margin` token, which the component maps onto `--form-control-margin-bottom`. Don't add wrappers or spacer elements between them.
+- **A field on its own, or in a row** beside other elements (a badge, a button), gets no margin, so it lines up with them. Space the rows themselves with your layout, for example a `Stack` gap.
+- **A field after something that isn't a field** (a heading, a paragraph) gets no space from the field. The element before it provides that space.
+
+The hook keeps the name `--form-control-margin-bottom` for compatibility, but it now sets the space above the field.
